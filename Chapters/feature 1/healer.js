@@ -138,3 +138,20 @@ After(async function ({ pickle, result }) {
     }
 
 });
+
+----
+
+
+
+const tags = pickle.tags.map(tag => tag.name);
+
+const testCaseId = tags.find(tag =>
+    /^@TC[_-]?\d+$/i.test(tag)
+) || 'Not Available';
+
+await collectFailedTestEvidence({
+    page: this.page,
+    scenarioName: pickle.name,
+    testCaseId: testCaseId,
+    errorMessage: result.message || 'Scenario failed'
+});
