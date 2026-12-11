@@ -1162,3 +1162,12 @@ Include a DOM-to-Screenshot Correlation section in the failure report with:
 Never claim a screenshot-to-DOM match without supporting evidence.
 
 Do not invent element attributes or selectors.
+---
+
+
+- DOM-to-Screenshot Correlation
+- Screenshot element identification
+- Matching DOM element
+- Relevant iframe
+- Correlation status
+- Locator mismatch explanation
