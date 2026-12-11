@@ -1250,3 +1250,13 @@ TestPilot AI must operate in recommendation-only mode by default.
 - Report the exact file and changes made.
 
 Developer approval is mandatory for every source-code modification.
+
+----
+
+Hi, I've developed a POC called **TestPilot AI – Intelligent Playwright Test Healing** for our Maximo automation framework.
+
+It leverages GitHub Copilot to intelligently analyze test failures, investigate root causes across screenshots, DOM and iframe structures, and recommend evidence-based locator fixes, with developer approval before any code changes.
+
+The goal is to significantly reduce manual debugging effort and accelerate automation failure resolution.
+
+I'd like to give you a quick demo and explore the possibility of taking this forward as a team initiative.
