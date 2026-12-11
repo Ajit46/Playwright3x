@@ -98,3 +98,43 @@ module.exports = {
 const {
     collectFailedTestEvidence
 } = require('./FailedTestEvidenceCollector');
+--
+
+
+
+After(async function ({ pickle, result }) {
+
+    try {
+
+        // Collect evidence only when scenario fails
+        if (result && result.status === 'FAILED') {
+
+            console.log(
+                `Failed scenario: ${pickle.name}`
+            );
+
+            await collectFailedTestEvidence({
+                page: this.page,
+                scenarioName: pickle.name,
+                errorMessage: result.message || 'Scenario failed'
+            });
+        }
+
+    } catch (error) {
+
+        console.error(
+            'Failed test evidence collection error:',
+            error.message
+        );
+
+    } finally {
+
+        // Retain existing browser cleanup
+        await new Promise(resolve =>
+            setTimeout(resolve, 10000)
+        );
+
+        await this.closeBrowser();
+    }
+
+});
