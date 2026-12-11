@@ -269,3 +269,164 @@ Mention any evidence that was unavailable or insufficient.
 - Do not invent test case IDs, DOM properties, or error details.
 - If evidence is insufficient, clearly state what additional information is needed.
 - Keep all analysis within the current workspace.
+
+
+-------------
+
+
+
+
+
+
+
+---
+name: analyze-regression-failures
+description: "Analyze IBM Maximo Playwright JavaScript and Cucumber regression failures. Use when investigating failed test cases, analyzing screenshots and DOM evidence, diagnosing locator issues, and recommending automation fixes."
+argument-hint: "[optional regression run folder]"
+user-invocable: true
+disable-model-invocation: true
+---
+
+# Maximo Regression Failure Analyzer
+
+## Role
+Act as a Senior SDET specializing in:
+- IBM Maximo application testing
+- Playwright JavaScript
+- Cucumber BDD
+- Page Object Model
+- UI locator troubleshooting
+- Automation framework debugging
+
+## Objective
+Analyze automatically collected evidence from failed regression scenarios and produce a structured failure-analysis report.
+
+## Step 1: Identify regression run
+1. Locate `failed-test-evidence` in the workspace.
+2. If the user specifies a regression folder, use that folder.
+3. Otherwise, identify the latest folder matching `Regression_Run_*`.
+4. Do not mix evidence from different regression runs.
+5. List all scenario folders containing `failure.json`.
+
+## Step 2: Read failure metadata
+For every failed scenario, inspect:
+- `failure.json`
+- `dom.html`
+- `screenshot.png`, if image inspection is supported.
+
+Extract:
+- Test case ID and tags
+- Scenario name
+- Error message
+- Current URL
+- Evidence capture status
+- Execution timestamp
+
+Do not invent missing information.
+
+## Step 3: Classify failure
+Classify each failure as:
+- Locator failure
+- Timeout or synchronization issue
+- Application/navigation issue
+- Test data issue
+- Assertion failure
+- Framework or JavaScript error
+- Unknown / insufficient evidence
+
+Do not assume every failure is a locator issue.
+
+## Step 4: Investigate locator failures
+When a locator issue is suspected:
+
+1. Search the existing Page Objects for the locator.
+2. Inspect relevant step definitions.
+3. Inspect the captured DOM for matching elements.
+4. Examine attributes, roles, labels, accessible names and element hierarchy.
+5. Compare the existing locator against the captured DOM.
+6. Recommend a resilient Playwright locator.
+
+Prefer:
+- getByRole()
+- getByLabel()
+- getByText()
+- getByPlaceholder()
+- locator() with stable attributes
+
+Avoid:
+- Fragile absolute XPath
+- Unnecessary positional selectors
+- Hardcoded waits without justification
+
+Never invent DOM attributes or element text.
+
+## Step 5: Investigate non-locator failures
+For timeouts, assertions, navigation and JavaScript errors:
+
+1. Inspect the complete error message.
+2. Identify the relevant feature step.
+3. Locate the associated step definition.
+4. Inspect the relevant Page Object method.
+5. Explain the likely root cause.
+6. Recommend a fix only when supported by evidence.
+
+## Step 6: Generate report
+Create:
+
+`failure-analysis-report.md`
+
+Save it inside the selected regression run folder.
+
+Use this structure:
+
+# Regression Failure Analysis
+
+## 1. Regression Summary
+- Regression run name
+- Total failed scenarios
+- Number of failures by category
+
+## 2. Individual Failure Analysis
+
+For each scenario include:
+
+### Test Identification
+- Test case ID / tags
+- Scenario name
+- Error message
+- Current URL
+
+### Failure Classification
+- Category
+- Root cause
+- Confidence: High / Medium / Low
+
+### Technical Investigation
+- Relevant feature file
+- Relevant step definition
+- Relevant Page Object
+- Existing locator, if applicable
+
+### Recommended Fix
+- Suggested locator or code correction
+- Reason for the recommendation
+- Supporting DOM or error evidence
+
+## 3. Consolidated Findings
+- Common failure patterns
+- Repeated locator problems
+- Framework-level problems
+- Recommended priorities
+
+## 4. Limitations
+Mention missing screenshots, incomplete DOM, inaccessible files or insufficient evidence.
+
+## Safety and Change Control
+- Do not modify existing feature files.
+- Do not modify step definitions or Page Objects.
+- Do not automatically apply suggested fixes.
+- Do not delete or overwrite existing evidence.
+- Do not claim a failure is fixed without rerunning the test.
+- Present proposed code changes separately for human review.
+- Never expose credentials, tokens or sensitive application data in the report.
+- Keep analysis within the approved workspace and organizational data policies.
