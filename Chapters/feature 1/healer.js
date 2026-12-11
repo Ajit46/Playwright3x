@@ -1097,6 +1097,68 @@ The objective is to help the developer understand not only WHAT failed, but WHY 
 ---
 name: testpilot-ai
 description: Analyze and heal IBM Maximo Playwright test failures using AI-assisted root-cause analysis, iframe DOM inspection and locator recommendations.
-user-invocable: true
-disable-model-invocation: true
----
+user-invocable: tr
+
+
+----------------
+
+
+
+
+## 6. DOM-TO-SCREENSHOT CORRELATION
+
+This capability is mandatory during locator failure investigation.
+
+The objective is to correlate elements visible in the captured screenshot with their corresponding elements in the captured DOM files.
+
+### Investigation procedure
+
+1. Inspect screenshot.png and identify the visible element associated with the failed test action.
+2. Identify its visible text, label, approximate location and surrounding UI context.
+3. Search all available dom-frame-*.html files for matching text and related element attributes.
+4. Inspect candidate elements, including their IDs, names, classes, roles, titles and parent-child relationships.
+5. Identify which captured iframe contains the matching element.
+6. Compare the matching DOM element with the existing Page Object locator.
+7. Determine whether the screenshot and DOM represent the same application state.
+
+### Correlation results
+
+Classify the result as one of the following:
+
+- MATCHED: The visible screenshot element has a corresponding DOM element.
+- PARTIAL MATCH: Related text or attributes were found, but the exact element could not be confirmed.
+- NOT FOUND: No corresponding element was found in the captured DOM.
+- AMBIGUOUS: Multiple DOM elements could correspond to the visible element.
+
+### Locator investigation
+
+If a matching DOM element is found:
+
+- Compare its actual attributes with the existing locator.
+- Identify why the existing locator failed.
+- Recommend an evidence-supported replacement locator.
+- Include the correct iframe selector.
+
+If no matching element is found:
+
+- Check whether the relevant iframe DOM was captured.
+- Check for nested iframes.
+- Check whether the element was dynamically loaded.
+- Check whether the screenshot and DOM were captured in different application states.
+- Explain which additional evidence is required.
+
+### Reporting requirements
+
+Include a DOM-to-Screenshot Correlation section in the failure report with:
+
+- Visible element identified in screenshot.
+- Matching DOM element, if found.
+- Relevant iframe.
+- Existing locator.
+- Correlation result.
+- Reason for any mismatch.
+- Recommended next action.
+
+Never claim a screenshot-to-DOM match without supporting evidence.
+
+Do not invent element attributes or selectors.
