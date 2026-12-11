@@ -94,3 +94,7 @@ async function collectFailedTestEvidence({
 module.exports = {
     collectFailedTestEvidence
 };
+--
+const {
+    collectFailedTestEvidence
+} = require('./FailedTestEvidenceCollector');
