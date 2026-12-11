@@ -155,3 +155,25 @@ await collectFailedTestEvidence({
     testCaseId: testCaseId,
     errorMessage: result.message || 'Scenario failed'
 });
+
+----
+
+
+const date = new Date();
+
+const day = String(date.getDate()).padStart(2, '0');
+
+const month = date.toLocaleString('en-US', {
+    month: 'short'
+}).toUpperCase();
+
+const year = date.getFullYear();
+
+const regressionRun = `Regression_Run_${day}-${month}-${year}`;
+
+const evidenceDir = path.join(
+    process.cwd(),
+    'failed-test-evidence',
+    regressionRun,
+    `${safeName}_${timestamp}_${randomUUID()}`
+);
