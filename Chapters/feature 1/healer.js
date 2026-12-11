@@ -1088,3 +1088,15 @@ After analysis, provide:
 Be technically precise and concise.
 
 The objective is to help the developer understand not only WHAT failed, but WHY it failed and HOW it can be fixed.
+
+
+
+
+---------------
+
+---
+name: testpilot-ai
+description: Analyze and heal IBM Maximo Playwright test failures using AI-assisted root-cause analysis, iframe DOM inspection and locator recommendations.
+user-invocable: true
+disable-model-invocation: true
+---
