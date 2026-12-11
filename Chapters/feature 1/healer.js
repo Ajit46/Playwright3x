@@ -430,3 +430,57 @@ Mention missing screenshots, incomplete DOM, inaccessible files or insufficient 
 - Present proposed code changes separately for human review.
 - Never expose credentials, tokens or sensitive application data in the report.
 - Keep analysis within the approved workspace and organizational data policies.
+
+
+-------------------
+
+
+
+
+
+
+// Capture DOM of every frame
+const frames = page.frames();
+
+for (let i = 0; i < frames.length; i++) {
+    const frame = frames[i];
+
+    try {
+        const html = await frame.content();
+
+        await fs.writeFile(
+            path.join(evidenceDir, `dom-frame-${i}.html`),
+            html,
+            'utf8'
+        );
+
+        console.log(`Captured frame ${i}: ${frame.url()}`);
+
+    } catch (error) {
+        console.error(
+            `Frame ${i} DOM capture failed:`,
+            error.message
+        );
+    }
+}
+
+domCaptured = true;
+
+
+
+----------------
+
+
+
+### Iframe Analysis (Critical)
+
+- All application locators in this project are inside iframes.
+- Inspect every dom-frame-*.html file before suggesting locator changes.
+- Identify the relevant iframe using its URL and page structure.
+- Inspect the existing locator in the Page Object and compare it with
+  the actual DOM attributes.
+- Suggest a corrected Playwright locator using the appropriate
+  frameLocator() strategy.
+- Include the complete locator expression, not just the element selector.
+- If the required DOM evidence is missing, explain what is missing
+  instead of inventing a locator.
