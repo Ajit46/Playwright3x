@@ -1171,3 +1171,18 @@ Do not invent element attributes or selectors.
 - Relevant iframe
 - Correlation status
 - Locator mismatch explanation
+
+----
+
+
+
+#### DOM-to-Screenshot Correlation Status
+
+The correlation status must be classified using one of the following values:
+
+- MATCHED: The screenshot element is successfully matched with an element in the captured DOM.
+- PARTIAL MATCH: Related text or attributes are found, but the exact element cannot be confirmed.
+- NOT FOUND: No corresponding element is found in the captured DOM.
+- AMBIGUOUS: Multiple DOM elements could correspond to the screenshot element.
+
+Always explain the evidence supporting the selected status.
