@@ -1,0 +1,14 @@
+[     402ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporting'. @ :1
+[     402ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'. @ :1
+[     402ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'. @ :1
+[     402ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'shared-storage'. @ :1
+[     402ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'shared-storage-select-url'. @ :1
+[     988ms] [LOG] 
+%cStop! font-family:helvetica; font-size:20px; font-size:50px; font-weight:bold; color:red; -webkit-text-stroke:1px black; @ https://static.xx.fbcdn.net/rsrc.php/v4/yh/r/ADIRKx82-Dc.js:255
+[     988ms] [LOG] 
+%cThis is a browser feature intended for developers. If someone told you to copy and paste something here to enable a Facebook feature or "hack" someone's account, it's a scam and will give them access to your Facebook account. font-family:helvetica; font-size:20px;  @ https://static.xx.fbcdn.net/rsrc.php/v4/yh/r/ADIRKx82-Dc.js:255
+[     988ms] [LOG] 
+%cSee https://www.facebook.com/selfxss for more information. font-family:helvetica; font-size:20px;  @ https://static.xx.fbcdn.net/rsrc.php/v4/yh/r/ADIRKx82-Dc.js:255
+[     988ms] [LOG] 
+%c  @ https://static.xx.fbcdn.net/rsrc.php/v4/yh/r/ADIRKx82-Dc.js:255
+[    2029ms] [WARNING] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently @ https://static.xx.fbcdn.net/rsrc.php/v4iZPo4/yQ/l/en_GB-j/WVA7bHlFsgSE4nRF7vBSYrNOislYFY9AYZzwWzOxiSgQKsx_X2s_3GgQV4O_JtSuledpYokRpVnOUndw3utb03_F7n9sEPXBXOjGKU4lvpjmBB.js:335

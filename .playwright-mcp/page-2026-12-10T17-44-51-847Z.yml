@@ -1,0 +1,120 @@
+- generic [ref=e14]:
+  - generic [ref=e19]:
+    - banner [ref=e20]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: Logged in on your phone?
+        - generic [ref=e29]:
+          - img "QR code to log in with your phone" [ref=e31]
+          - generic [ref=e33]: Scan the QR code with your phone's camera and enter this code to log in.
+          - generic [ref=e35]: KJZ-WVU-AHDJ
+    - main [ref=e38]:
+      - generic [ref=e46]:
+        - generic [ref=e49]:
+          - img "Facebook" [ref=e52]
+          - heading "Log in to Facebook" [level=2] [ref=e55]
+        - generic [ref=e61]:
+          - textbox "Email address or mobile number" [ref=e66]
+          - textbox "Password" [ref=e71]
+          - button "Log in" [ref=e75] [cursor=pointer]
+          - link "Forgotten password?" [ref=e82] [cursor=pointer]:
+            - /url: /recover/initiate/?privacy_mutation_token=eyJ0eXBlIjo1LCJjcmVhdGlvbl90aW1lIjoxNzk2OTI0NjkxfQ%3D%3D&ars=facebook_login
+          - link "Create new account" [ref=e88] [cursor=pointer]:
+            - /url: /reg/?entry_point=login
+          - img "Meta logo" [ref=e93]
+  - separator [ref=e101]
+  - contentinfo [ref=e103]:
+    - generic [ref=e107]:
+      - separator [ref=e109]
+      - generic [ref=e114]:
+        - generic [ref=e116]:
+          - generic [ref=e117]: English (UK)
+          - link "ਪੰਜਾਬੀ" [ref=e121] [cursor=pointer]:
+            - /url: "#"
+          - link "हिन्दी" [ref=e124] [cursor=pointer]:
+            - /url: "#"
+          - link "اردو" [ref=e127] [cursor=pointer]:
+            - /url: "#"
+          - link "मराठी" [ref=e130] [cursor=pointer]:
+            - /url: "#"
+          - link "ગુજરાતી" [ref=e133] [cursor=pointer]:
+            - /url: "#"
+          - link "বাংলা" [ref=e136] [cursor=pointer]:
+            - /url: "#"
+          - link "More languages…" [ref=e139] [cursor=pointer]:
+            - /url: "#"
+        - list [ref=e142]:
+          - listitem [ref=e143]:
+            - link "Sign up" [ref=e145] [cursor=pointer]:
+              - /url: https://www.facebook.com/reg/
+          - listitem [ref=e146]:
+            - link "Log in" [ref=e148] [cursor=pointer]:
+              - /url: https://www.facebook.com/login/
+          - listitem [ref=e149]:
+            - link "Messenger" [ref=e151] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fmessenger.com%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e152]:
+            - link "Facebook Lite" [ref=e154] [cursor=pointer]:
+              - /url: https://www.facebook.com/lite/
+          - listitem [ref=e155]:
+            - link "Video" [ref=e157] [cursor=pointer]:
+              - /url: https://www.facebook.com/watch/
+          - listitem [ref=e158]:
+            - link "Meta Pay" [ref=e160] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.meta.com%2Ftechnologies%2Fmeta-pay&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e161]:
+            - link "Meta Store" [ref=e163] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.meta.com%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e164]:
+            - link "Meta Quest" [ref=e166] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.meta.com%2Fquest%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e167]:
+            - link "Ray-Ban Meta" [ref=e169] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.meta.com%2Fai-glasses%2Fray-ban-meta%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e170]:
+            - link "Meta AI" [ref=e172] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.meta.ai%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e173]:
+            - link "Muse" [ref=e175] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fmuse.ai%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e176]:
+            - link "Instagram" [ref=e178] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e179]:
+            - link "Threads" [ref=e181] [cursor=pointer]:
+              - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.threads.com%2F&h=AUDZOmmP-34_BkHTjFujqPfJmK9M6VWPzP9GqdG-iKJoeHuS7Uxcvvreel0t8b1tamk2GueOxvOhmjKHJ0RvMm10otpTH8yR3eCKilcmvc3H6tBne3dTsjYuFa4NdMUeu80T3H5iYbqpHElYBuGh5g
+          - listitem [ref=e182]:
+            - link "Privacy Policy" [ref=e184] [cursor=pointer]:
+              - /url: https://www.facebook.com/privacy/policy/?entry_point=facebook_page_footer
+          - listitem [ref=e185]:
+            - link "Privacy Centre" [ref=e187] [cursor=pointer]:
+              - /url: https://www.facebook.com/privacy/center/?entry_point=facebook_page_footer
+          - listitem [ref=e188]:
+            - link "About" [ref=e190] [cursor=pointer]:
+              - /url: https://www.facebook.com/about/
+          - listitem [ref=e191]:
+            - link "Create ad" [ref=e193] [cursor=pointer]:
+              - /url: https://www.facebook.com/ad_campaign/landing.php?placement=pflo&campaign_id=402047449186&nav_source=unknown&extra_1=auto
+          - listitem [ref=e194]:
+            - link "Create Page" [ref=e196] [cursor=pointer]:
+              - /url: https://www.facebook.com/pages/create/?ref_type=site_footer
+          - listitem [ref=e197]:
+            - link "Developers" [ref=e199] [cursor=pointer]:
+              - /url: https://developers.facebook.com/?ref=pf
+          - listitem [ref=e200]:
+            - link "Careers" [ref=e202] [cursor=pointer]:
+              - /url: https://www.facebook.com/careers/?ref=pf
+          - listitem [ref=e203]:
+            - link "Cookies" [ref=e205] [cursor=pointer]:
+              - /url: https://www.facebook.com/policies/cookies/
+          - listitem [ref=e206]:
+            - link "AdChoices" [ref=e208] [cursor=pointer]:
+              - /url: https://www.facebook.com/help/568137493302217
+          - listitem [ref=e209]:
+            - link "Terms" [ref=e211] [cursor=pointer]:
+              - /url: https://www.facebook.com/policies?ref=pf
+          - listitem [ref=e212]:
+            - link "Help" [ref=e214] [cursor=pointer]:
+              - /url: https://www.facebook.com/help/?ref=pf
+          - listitem [ref=e215]:
+            - link "Contact uploading and non-users" [ref=e217] [cursor=pointer]:
+              - /url: https://www.facebook.com/help/637205020878504

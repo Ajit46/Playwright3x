@@ -1,0 +1,96 @@
+
+const fs = require('fs').promises;
+const path = require('path');
+const { randomUUID } = require('crypto');
+
+async function collectFailedTestEvidence({
+    page,
+    scenarioName,
+    errorMessage
+}) {
+
+    const timestamp = new Date()
+        .toISOString()
+        .replace(/[:.]/g, '-');
+
+    const safeName = scenarioName.replace(
+        /[^a-zA-Z0-9_-]/g, '_'
+    );
+
+    // Create a unique folder for each failed test
+    const evidenceDir = path.join(
+        process.cwd(),
+        'failed-test-evidence',
+        `${safeName}_${timestamp}_${randomUUID()}`
+    );
+
+    await fs.mkdir(evidenceDir, {
+        recursive: true
+    });
+
+    let screenshotCaptured = false;
+    let domCaptured = false;
+    let currentUrl = null;
+
+    try {
+        if (page && !page.isClosed()) {
+
+            currentUrl = page.url();
+
+            // Capture full-page screenshot
+            await page.screenshot({
+                path: path.join(
+                    evidenceDir,
+                    'screenshot.png'
+                ),
+                fullPage: true,
+                timeout: 15000
+            });
+
+            screenshotCaptured = true;
+
+            // Capture current DOM
+            const html = await page.content();
+
+            await fs.writeFile(
+                path.join(evidenceDir, 'dom.html'),
+                html,
+                'utf8'
+            );
+
+            domCaptured = true;
+        }
+
+    } catch (error) {
+        console.error(
+            'Evidence capture error:',
+            error.message
+        );
+    }
+
+    // Save failure information
+    const failureDetails = {
+        scenarioName,
+        errorMessage,
+        currentUrl,
+        timestamp: new Date().toISOString(),
+        screenshotCaptured,
+        domCaptured
+    };
+
+    await fs.writeFile(
+        path.join(evidenceDir, 'failure.json'),
+        JSON.stringify(failureDetails, null, 2),
+        'utf8'
+    );
+
+    console.log(
+        `Failed test evidence saved: ${evidenceDir}`
+    );
+
+    return evidenceDir;
+}
+
+module.exports = {
+    collectFailedTestEvidence
+};
