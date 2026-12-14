@@ -77,3 +77,62 @@ Then(
         );
     }
 );
+
+
+
+------------------------
+
+Then the following columns should be displayed in the MDI Readings table:
+    | Asset |
+    | Location |
+    | Transformer |
+    | Substation |
+    | Substation Description |
+    | Site |
+    | Network Reference Number |
+    | Barcode |
+    | Network ID |
+    | Operational ID |
+    | Transformer Rating(kVA) |
+    | TX phasing |
+    | L1(A) |
+    | L2(A) |
+    | L3(A) |
+    | Multiplying factor |
+    | Load R |
+
+
+
+    -------
+    async verifyTableColumns(columns) {
+
+    for (const row of columns) {
+
+        const columnName = row[0];
+
+        const columnLocator = this.frame.getByText(
+            columnName,
+            { exact: true }
+        );
+
+        await columnLocator.scrollIntoViewIfNeeded();
+
+        await expect(columnLocator).toBeVisible({
+            timeout: 30000
+        });
+
+        console.log(`Verified column: ${columnName}`);
+    }
+}
+---
+Then(
+    'the following columns should be displayed in the MDI Readings table:',
+    async function (dataTable) {
+
+        const mdiReadingsPage = new MDIReadingsPage(this.page);
+
+        await mdiReadingsPage.verifyTableColumns(
+            dataTable.raw()
+        );
+    }
+);
